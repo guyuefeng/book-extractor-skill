@@ -1,0 +1,21 @@
+# Book Extractor 依赖
+
+# PDF处理
+pypdf>=5.0.0
+PyMuPDF>=1.23.0
+
+# OCR
+easyocr>=1.7.0
+
+# 图像处理
+Pillow>=10.0.0
+
+# 配置管理
+PyYAML>=6.0
+
+# CLI
+click>=8.0.0
+rich>=13.0.0
+
+# 进度条
+tqdm>=4.65.0

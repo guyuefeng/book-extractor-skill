@@ -1,0 +1,70 @@
+# Book Extractor 默认模板配置
+
+# 项目结构
+project:
+  chapters_dir: "chapters"
+  state_dir: ".state"
+
+# 章节文件命名
+chapter:
+  filename_format: "{num:03d}-{title}.md"
+  # 安全文件名（移除特殊字符）
+  safe_filename: true
+
+# 章节内容模板
+content_template: |
+  # {title}
+
+  **页码：** {page_num}-{end_page}
+  **分类：** {category}
+
+  {content}
+
+# README模板
+readme_template: |
+  # 《{book_title}》章节索引
+
+  ## 文件说明
+
+  本目录包含《{book_title}》的全部章节，共{total_chapters}个独立的markdown文件。
+
+  ## 文件统计
+
+  - 总章节数: {total_chapters}
+  - 起始页: {start_page}
+  - 结束页: {end_page}
+  - 创建日期: {created_date}
+
+  ## 章节列表
+
+  {chapter_table}
+
+  ## 使用说明
+
+  1. 打开任一章节文件查看内容
+  2. 使用浏览器的查找功能 (Ctrl+F) 搜索关键词
+  3. 参考主题分组索引进行分类阅读
+
+# 水印处理配置
+watermark:
+  mode: auto  # auto | manual
+  auto:
+    position: bottom-right
+    margin: [15, 15]  # [bottom, right]
+    max_size: [250, 80]
+    keywords: ["NotebookLM", "Made with"]
+  manual:
+    region: null  # [x1, y1, x2, y2]
+    percent: false
+
+# OCR配置
+ocr:
+  # 引擎选择: auto | pymupdf | easyocr
+  engine: auto
+  # 质量阈值
+  min_text_length: 50
+  min_chinese_ratio: 0.3
+  min_confidence: 0.5
+  # 重试策略
+  retry_with_easyocr: true
+  max_retries: 2
